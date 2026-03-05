@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# Pocket Space Museum
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive 3D space exploration experience. Explore launch, planets, stars, and beyond in a playful, teachable WebGL environment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Four chapters:** Launch, Planets, Stars, Beyond — each with its own 3D scene and short, readable space facts
+- **Orbit & zoom:** Drag to rotate the camera, scroll to zoom; optional auto-rotate when no chapter is selected
+- **Animated scenes:** Rocket and launch pad with smoke, orbiting planet system, twinkling star cluster, spinning galaxy portal
+- **Full-sky starfield:** Dense white stars in a sphere around the scene so the galaxy is visible from any angle
+- **Minimal UI:** Chapter pills and an optional story panel; 3D space stays the focus
+- **Responsive:** Layout and story panel tuned for desktop and mobile
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** + **TypeScript**
+- **Vite** for dev and build
+- **Three.js** via **@react-three/fiber** and **@react-three/drei** for 3D
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install dependencies
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Run dev server
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Build for production
+npm run build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the dev server URL (e.g. `http://localhost:5173`) in the browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── main.tsx              # App entry
+├── App.tsx                # Canvas + overlay shell
+├── App.css                # Global and UI styles
+├── rooms/
+│   ├── config.ts          # Chapter ids, order, titles
+│   └── content.ts         # Copy and accents per chapter
+├── three/                 # 3D scene
+│   ├── Scene.tsx          # Lights, fog, starfield, rooms, orbit controls
+│   ├── Room.tsx           # Single chapter room (wall, portal, label)
+│   ├── Background.tsx     # Floating particles + starfield
+│   ├── ClickCameraRig.tsx # Camera focus on chapter click
+│   ├── OrbitingHalo.tsx   # Decorative orbital rings
+│   ├── LaunchPad.tsx      # Rocket + smoke (Launch)
+│   ├── OrbitingPlanets.tsx# Mini solar system (Planets)
+│   ├── StarCluster.tsx    # Twinkling stars (Stars)
+│   └── GalaxyPortal.tsx   # Spinning galaxy (Beyond)
+└── ui/
+    └── Overlay.tsx        # Top bar, chapter pills, story panel
+```
+
+## Customization
+
+- **Copy and facts:** Edit `src/rooms/content.ts` for headlines, learn/fun-fact text, and accent colors per chapter.
+- **Chapter order or titles:** Update `src/rooms/config.ts`.
+- **SEO:** Meta tags and title live in `index.html`; set `og:image` to an absolute URL when deploying.
+
+## License
+
+MIT
