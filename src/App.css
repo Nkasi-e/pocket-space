@@ -1,0 +1,227 @@
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: #e5e7eb;
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont,
+    'SF Pro Text', sans-serif;
+}
+
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.5rem;
+  justify-content: flex-end;
+}
+
+.ui-topline {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.ui-brand,
+.ui-mode {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  color: #dbeafe;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ui-brand {
+  font-weight: 600;
+}
+
+.ui-mode {
+  color: #bfdbfe;
+}
+
+.ui-rail {
+  display: inline-flex;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  pointer-events: auto;
+  flex-wrap: wrap;
+}
+
+.ui-room-pill {
+  border-radius: 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.58);
+  color: #e2e8f0;
+  padding: 0.48rem 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.ui-room-pill__index {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  font-size: 0.68rem;
+}
+
+.ui-room-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.72);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2);
+}
+
+.ui-room-pill--active {
+  background: rgba(14, 116, 144, 0.88);
+  border-color: rgba(103, 232, 249, 0.95);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+}
+
+.ui-story {
+  pointer-events: auto;
+  max-width: 420px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 0.95rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(
+    to bottom right,
+    rgba(2, 6, 23, 0.82),
+    rgba(15, 23, 42, 0.66)
+  );
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(8px);
+  animation: rise 260ms ease-out;
+  align-self: flex-start;
+}
+
+.ui-story__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 0.35rem;
+}
+
+.ui-story__headline {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.ui-story__text {
+  margin: 0.45rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ui-story__learn,
+.ui-story__fact,
+.ui-story__prompt {
+  margin: 0.5rem 0 0;
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.ui-story__learn {
+  color: #dbeafe;
+}
+
+.ui-story__fact {
+  color: #fef3c7;
+}
+
+.ui-story__prompt {
+  color: #a7f3d0;
+  font-style: italic;
+}
+
+.ui-story__hint {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: #93c5fd;
+}
+
+.ui-clear-focus {
+  pointer-events: auto;
+  margin-top: 0.45rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.68);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 0.35rem 0.78rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.ui-story-controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.ui-show-story {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  padding: 0.33rem 0.75rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .ui-overlay {
+    padding: 1rem;
+  }
+  .ui-topline {
+    top: 0.9rem;
+    left: 1rem;
+    right: 1rem;
+    gap: 0.6rem;
+  }
+  .ui-mode {
+    display: none;
+  }
+  .ui-story__headline {
+    font-size: 1.2rem;
+  }
+  .ui-story {
+    max-width: 100%;
+  }
+}
